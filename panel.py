@@ -8,7 +8,7 @@ last = {"t": time.time(), "rx": 0, "tx": 0}
 
 def get_cfg():
     try: return json.load(open(CFG_FILE))
-    except: return {"domain": "vital.joss.cc.cd", "port": "443"}
+    except: return {"domain": os.environ.get("DOMAIN", "example.com"), "port": "443"}
 
 def net():
     rx = tx = 0
