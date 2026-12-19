@@ -35,7 +35,7 @@ if [ -n "${PANEL_CFG_B64:-}" ] && [ ! -s /etc/panel_cfg.json ]; then
   printf '%s' "$PANEL_CFG_B64" | tr -d ' \t\r\n' | base64 -d > /etc/panel_cfg.json
   echo "[entrypoint] /etc/panel_cfg.json dipulihkan dari PANEL_CFG_B64."
 elif [ ! -s /etc/panel_cfg.json ]; then
-  echo '{"domain":"vital.joss.cc.cd","port":"443"}' > /etc/panel_cfg.json
+  echo '{"domain":"'${DOMAIN:-example.com}'","port":"443"}' > /etc/panel_cfg.json
   echo "[entrypoint] /etc/panel_cfg.json diinisialisasi default."
 fi
 
