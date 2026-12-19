@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel {{DOMAIN}}</title>
+<style>
+:root{--bg:#eef2f9;--card:#f7f9fc;--soft:#e6ebf4;--text:#1c2434;--muted:#6c7a93;--accent:#1d9bf0;--accent-soft:#dff1ff;--pill-bg:#dff6ee;--pill-txt:#15803d;--danger:#ef4444;--sh:6px 6px 14px #d5dceb,-6px -6px 14px #fff;--in:inset 3px 3px 7px #d7deec,inset -3px -3px 7px #fff}
+body.dark{--bg:#0f172a;--card:#162033;--soft:#1e293b;--text:#e2e8f0;--muted:#94a3b8;--accent:#38bdf8;--accent-soft:#0c4a6e;--pill-bg:#064e3b;--pill-txt:#6ee7b7;--sh:6px 6px 14px #090e1a,-6px -6px 14px #1c2841;--in:inset 3px 3px 7px #0a101d,inset -3px -3px 7px #1e2c47}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}body{margin:0;background:var(--bg);color:var(--text);padding:14px 14px 86px}
+.top{display:flex;gap:8px;margin-bottom:16px;align-items:center}.pill{flex:1;background:var(--pill-bg);color:var(--pill-txt);padding:10px;border-radius:99px;font-size:13px;font-weight:700;text-align:center;box-shadow:var(--sh);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ibtn{width:40px;height:40px;border:0;border-radius:50%;background:var(--card);color:var(--text);box-shadow:var(--sh);font-size:16px;cursor:pointer}
+h2{text-align:center;font-size:18px;margin:14px 0 10px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sc{background:var(--card);border-radius:18px;padding:12px 4px;text-align:center;box-shadow:var(--sh)}.sc .l{font-size:9px;font-weight:700;color:var(--muted)}.sc .v{font-size:20px;font-weight:800;margin:4px 0}.sc .s{font-size:9px;color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+.nb{background:var(--bg);border-radius:14px;padding:9px 4px;text-align:center;box-shadow:var(--in)}.nb .t{font-size:8px;font-weight:700;color:var(--muted)}.nb .g{font-size:11px;font-weight:800;margin:3px 0}.nb .s{font-size:8px;color:var(--muted)}
+.live{background:var(--soft);border-radius:99px;padding:8px;text-align:center;font-size:12px;font-weight:700;box-shadow:var(--in);margin-top:10px}
+input,select,button.sub{width:100%;padding:11px;border:0;border-radius:12px;background:var(--soft);color:var(--text);box-shadow:var(--in);margin-bottom:8px;font-size:14px}
+button.sub{background:var(--accent);color:#fff;font-weight:700;box-shadow:var(--sh);cursor:pointer}
+button.del{background:var(--danger);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+button.cpy{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.ai{background:var(--bg);border-radius:14px;padding:10px;margin-top:8px;box-shadow:var(--in)}.ah{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:13px}.bd{font-size:10px;padding:2px 8px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:700}
+.acts{display:flex;gap:8px;margin-top:8px;justify-content:flex-end}
+pre{margin:0;font-size:11px;white-space:pre-wrap;word-break:break-all;color:var(--muted);background:var(--card);padding:8px;border-radius:8px}
+.tab{display:none}.tab.on{display:block}.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px;border-radius:20px 20px 0 0;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
+.nbn{border:0;background:0;color:var(--muted);font-size:10px;padding:6px 2px;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}.nbn.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.msg{background:var(--pill-bg);color:var(--pill-txt);padding:10px;border-radius:12px;margin-bottom:10px;font-size:13px;font-weight:600;text-align:center}
+</style></head><body>
+<div class="top"><div class="pill">{{DOMAIN}}:{{DPORT}}</div><button class="ibtn" onclick="location.reload()">⏻</button><button class="ibtn" onclick="tt()">☾</button></div>
+{{MSG}}
+<div id="t-d" class="tab on">
+<h2>User Statistics</h2><div class="g4">
+<div class="sc"><div class="l">TOTAL</div><div class="v">{{TOTAL}}</div><div class="s">X:{{NX}} S:{{NS}}</div></div>
+<div class="sc"><div class="l">ONLINE</div><div class="v">{{TOTAL}}</div><div class="s">Aktif</div></div>
+<div class="sc"><div class="l">BLOCK</div><div class="v">0</div><div class="s">Xray:0</div></div>
+<div class="sc"><div class="l">EXPIRED</div><div class="v">0</div><div class="s">Xray:0</div></div>
+</div>
+<h2>Server Network Usage</h2><div class="card"><div class="g4">
+<div class="nb"><div class="t">TODAY</div><div class="g" style="color:#16a34a">{{NET_T}}</div><div class="s">↑{{NET_TX}}<br>↓{{NET_RX}}</div></div>
+<div class="nb"><div class="t">MONTH</div><div class="g" style="color:#d97706">{{NET_T}}</div><div class="s">↑{{NET_TX}}<br>↓{{NET_RX}}</div></div>
+<div class="nb"><div class="t">YEAR</div><div class="g" style="color:#0284c7">{{NET_T}}</div><div class="s">↑{{NET_TX}}<br>↓{{NET_RX}}</div></div>
+<div class="nb"><div class="t">ALL</div><div class="g" style="color:#9333ea">{{NET_T}}</div><div class="s">↑{{NET_TX}}<br>↓{{NET_RX}}</div></div>
+</div><div class="live">● LIVE &nbsp; ↓ {{RX_M}} Mbps &nbsp; ↑ {{TX_M}} Mbps</div></div>
+<h2>Registered Accounts</h2><div class="card">
+<select id="sf" onchange="fa()"><option value="all">All Services</option><option value="vless">VLESS</option><option value="vmess">VMess</option><option value="trojan">Trojan</option><option value="ssh">SSH</option></select>
+<input id="sq" placeholder="Search username..." oninput="fa()">{{ACC}}</div></div>
+<div id="t-c" class="tab"><h2>Create User</h2>
+<div class="card"><form method="POST" action="/create_xray"><select name="proto"><option value="vless">VLESS</option><option value="vmess">VMess</option><option value="trojan">Trojan</option></select><input name="user" placeholder="Username" required><input name="secret" placeholder="UUID/Pass (opsional)"><select name="port"><option value="443">Port 443 (TLS)</option><option value="80">Port 80 (NTLS)</option></select><select name="port"><option value="443">Port 443 (TLS)</option><option value="80">Port 80 (NTLS)</option></select><button class="sub">Buat Xray</button></form></div>
+<div class="card"><form method="POST" action="/create_ssh"><input name="user" placeholder="Username" required><input name="pass" placeholder="Password" required><input name="days" type="number" value="30"><button class="sub">Buat SSH</button></form></div></div>
+<div id="t-l" class="tab"><h2>Log Server</h2><div class="card"><form method="POST" action="/clear_logs" style="margin-bottom:10px"><button class="del" style="width:100%">Bersihkan Semua Log</button></form><pre>{{LOG}}</pre></div></div>
+<div id="t-s" class="tab"><h2>System</h2><div class="card">{{SYS}}</div></div>
+<div id="t-p" class="tab"><h2>Settings</h2>
+<div class="card"><b>Domain & Port Akun</b><form method="POST" action="/save_cfg" style="margin-top:8px">
+<input name="domain" value="{{DOMAIN}}" placeholder="Domain (vital.joss.cc.cd)" required>
+<input name="port" value="{{DPORT}}" placeholder="Port TLS (443)" required>
+<button class="sub">Simpan Domain & Port</button></form></div>
+<div class="card"><b>Restart Layanan</b><div class="g2" style="margin-top:8px">
+<form method="POST" action="/restart"><input type="hidden" name="svc" value="xray"><button class="sub">Restart Xray</button></form>
+<form method="POST" action="/restart"><input type="hidden" name="svc" value="wrapper"><button class="sub">Restart Wrapper</button></form>
+</div><form method="POST" action="/restart"><input type="hidden" name="svc" value="panel"><button class="sub">Restart Panel</button></form></div>
+<div class="card"><button class="sub" onclick="tt()">Ganti Dark / Light Mode</button></div></div>
+<nav class="nav">
+<button class="nbn on" onclick="ot('d',this)">⊞<span>Dashboard</span></button>
+<button class="nbn" onclick="ot('c',this)">+<span>Create</span></button>
+<button class="nbn" onclick="ot('l',this)">&gt;_<span>Log</span></button>
+<button class="nbn" onclick="ot('s',this)">▤<span>System</span></button>
+<button class="nbn" onclick="ot('p',this)">⚙<span>Settings</span></button>
+</nav><script>
+function ot(id,b){document.querySelectorAll('.tab,.nbn').forEach(e=>e.classList.remove('on'));document.getElementById('t-'+id).classList.add('on');b.classList.add('on')}
+function fa(){const s=document.getElementById('sf').value,q=document.getElementById('sq').value.toLowerCase();document.querySelectorAll('.ai').forEach(e=>{e.style.display=(s==='all'||e.dataset.s===s)&&(!q||e.dataset.u.includes(q))?'':'none'})}
+function cp(b){const t=b.closest('.ai').querySelector('pre').innerText;navigator.clipboard.writeText(t);b.innerText='Tersalin!';setTimeout(()=>b.innerText='Salin',1200)}
+function tt(){document.body.classList.toggle('dark');localStorage.setItem('dm',document.body.classList.contains('dark')?'1':'0')}
+if(localStorage.getItem('dm')!=='0')document.body.classList.add('dark');
+</script></body></html>
